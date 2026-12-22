@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-cream-light text-dark-text font-sans;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full px-3 sm:px-4 lg:px-6 xl:px-8;
+    max-width: 1440px;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-primary-dark transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary px-6 py-2.5 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-border text-dark-text px-4 py-2 rounded-lg hover:bg-cream transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-soft border border-border overflow-hidden;
+  }
+
+  .mobile-safe-row {
+    @apply min-w-0 flex-wrap;
+  }
+
+  .mobile-safe-grid {
+    @apply grid min-w-0 grid-cols-1;
+  }
+
+  .app-modal-body.modal-body-flush {
+    padding: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .scrollbar-thin { scrollbar-width: thin; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(203 213 225); border-radius: 999px; }
+}
+
+/* Compact tablet/mobile density across the application. Tailwind uses rem units,
+   so reducing the root size keeps every page visually consistent without
+   changing desktop sizing. */
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8125rem;
+    line-height: 1.15rem;
+    border-radius: 0.55rem;
+  }
+
+  .input-field {
+    min-height: 2.3rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8125rem;
+    line-height: 1.15rem;
+    border-radius: 0.55rem;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 0.8125rem;
+  }
+
+  textarea {
+    line-height: 1.25rem;
+  }
+
+  table {
+    font-size: 0.78rem;
+  }
+
+  table th,
+  table td {
+    padding: 0.55rem 0.65rem !important;
+  }
+
+  .app-modal-panel {
+    max-height: calc(100dvh - 1rem) !important;
+    border-radius: 0.85rem;
+  }
+
+  .app-modal-header {
+    padding: 0.7rem 0.85rem !important;
+  }
+
+  .app-modal-title {
+    font-size: 0.95rem !important;
+    line-height: 1.3rem !important;
+  }
+
+  .app-modal-body {
+    padding: 0.8rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  .container-custom {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+    line-height: 1.05rem;
+  }
+
+  .input-field {
+    min-height: 2.15rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.05rem;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 0.78rem;
+  }
+
+  .app-modal-shell {
+    padding: 0.35rem !important;
+    align-items: center !important;
+  }
+
+  .app-modal-panel {
+    width: 100%;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 0.7rem) !important;
+    border-radius: 0.8rem;
+  }
+
+  .app-modal-body {
+    padding: 0.7rem !important;
+  }
+
+  .card {
+    border-radius: 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    min-width: 0;
+  }
+
+  main > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main .flex.items-center.justify-between {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  main .grid.grid-cols-3,
+  main .grid.grid-cols-4,
+  main .grid.grid-cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .text-6xl,
+  main .text-5xl,
+  main .text-4xl {
+    font-size: 2rem !important;
+    line-height: 2.25rem !important;
+  }
+}
+@media (max-width: 640px) {
+  /* Hide all form SVGs EXCEPT those inside the eye toggle button */
+  form svg:not(.eye-toggle-btn svg) {
+    display: none !important;
+  }
+}

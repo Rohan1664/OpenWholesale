@@ -1,0 +1,8 @@
+import asyncHandler from 'express-async-handler';
+import Unit from '../models/Unit.js';
+import Product from '../models/Product.js';
+const normalize = (v) => String(v || '').trim().toUpperCase();
+export const getUnits = asyncHandler(async (req,res)=>res.json({success:true,data:await Unit.find({isActive:true}).sort({name:1})}));
+export const createUnit = asyncHandler(async (req,res)=>{ const name=normalize(req.body.name); if(!name){res.status(400);throw new Error('Unit name is required');} const unit=await Unit.findOneAndUpdate({name},{$set:{name,description:req.body.description||'',isActive:true}},{new:true,upsert:true,runValidators:true,setDefaultsOnInsert:true}); res.status(201).json({success:true,data:unit}); });
+export const updateUnit = asyncHandler(async (req,res)=>{ const unit=await Unit.findById(req.params.id); if(!unit){res.status(404);throw new Error('Unit not found');} const old=unit.name; const next=normalize(req.body.name||old); unit.name=next; unit.description=req.body.description??unit.description; await unit.save(); if(old!==next) await Product.updateMany({unit:old},{$set:{unit:next}}); res.json({success:true,data:unit}); });
+export const deleteUnit = asyncHandler(async (req,res)=>{ const unit=await Unit.findById(req.params.id); if(!unit){res.status(404);throw new Error('Unit not found');} const count=await Product.countDocuments({unit:unit.name}); if(count){res.status(409);throw new Error(`Unit is used by ${count} product(s). Change those products before deleting it.`);} await unit.deleteOne(); res.json({success:true,message:'Unit deleted successfully'}); });

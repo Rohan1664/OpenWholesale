@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+uploads/
+temp/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
